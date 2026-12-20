@@ -1,4 +1,4 @@
-#ai:no
+#ai:yes
 items = []
 with open("acnh_items.csv", "r",encoding="utf-8") as f:
     for line in f:
@@ -39,3 +39,35 @@ for item in items:
         price[name]= int(buy_price)
 print("ITEMS:")
 top(price,5)
+S = header.index("sell")
+
+sell_totals = {}
+sell_counts = {}
+for item in items:
+    category = item[C]
+    sell_price = item[S]
+    if sell_price !="NA":
+        value = int(sell_price)
+        if category in sell_totals:
+            sell_totals[category] += value
+            sell_counts[category] += 1
+        else:
+            sell_totals[category] = value
+            sell_counts[category] = 1
+
+average_sell= {}
+for category in sell_totals:
+    average_sell[category] = round(sell_totals[category] / sell_counts[category], 2)
+print("MOST VALUEABLE CATEGORIES")
+top(average_sell,5)
+
+pairs = []
+for category, average in average_sell.items():
+    pairs.append((average,category))
+
+print("LEAST VALUEABLE CATEGORIES")
+
+pairs.sort()
+for i in range(5):
+    average,category = pairs[i]
+    print(f"{i+1}. {category:<45} {average:>8.2f}")
