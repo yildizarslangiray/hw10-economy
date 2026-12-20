@@ -98,3 +98,27 @@ for item in items:
 
 print(f"TOP 5 MOST EXPENSIVE IN {target.upper()}:")
 top(category_prices,5)
+
+print("="*80)
+print(f"{"ANIMAL CROSSING ITEM REPORT":^80}")
+print("="*80)
+print(f"{"THE 5 CATEGORIES WITH THE MOST ITEMS":<20}")
+top(category_counts,5)
+print("-"*80)
+print(f"{"THE MOST EXPENSIVE 5 ITEMS":<20}")
+top(price,5)
+print("-"*80)
+print(f"{"AVERAGE SELL FOR CATEGORIES":<20}")
+print(f"{"MOST VALUEABLE:":<20}")
+top(average_sell,5)
+print(f"{"LEAST VALUEABLE:":<20}")
+for i in range(5):
+    average,category = pairs[i]
+    print(f"{i+1}. {category:<45} {average:>8.2f}")
+print("-"*80)
+print(f"{"THE 25% RESALE RULE":<20}")
+top(the_rule,len(the_rule))
+print("-"*80)
+print(f"{"THE MOST EXPENSIVE 5 WALLPAPERS":<20}")
+top(category_prices,5)
+print("="*80)
