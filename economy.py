@@ -71,3 +71,17 @@ pairs.sort()
 for i in range(5):
     average,category = pairs[i]
     print(f"{i+1}. {category:<45} {average:>8.2f}")
+    
+    the_rule = {}
+for item in items:
+    sell_price = item[S]
+    buy_price = item[B]
+    if sell_price !="NA" and buy_price !="NA":
+        rule = round(int(sell_price)/int(buy_price),2)
+        if rule in the_rule:
+            the_rule[rule] +=1
+        else:
+            the_rule[rule] = 1
+
+print("SELL/BUY RATIOS:")
+top(the_rule,len(the_rule))
